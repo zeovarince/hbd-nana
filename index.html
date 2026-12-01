@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>21st, Nana Adelia Saputri</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Controls -->
+  <nav class="floating-controls" aria-label="Kontrol halaman">
+    <button id="music-toggle" class="ctrl-btn" type="button" title="Putar musik (1:13 - 1:47)">
+      <span class="music-icon" aria-hidden="true">♫</span>
+      <span class="music-label">Putar Musik</span>
+    </button>
+    <button id="music-pick-btn" class="ctrl-btn subtle" type="button" title="Pilih file MP3/M4A dari perangkat">
+      🎵 Pilih Lagu
+    </button>
+    <button id="confetti-btn" class="ctrl-btn" type="button" title="Luncurkan konfeti">
+      🎉 Rayakan
+    </button>
+    <button id="reset-photos-btn" class="ctrl-btn subtle" type="button" title="Reset foto yang diunggah">
+      Reset Foto
+    </button>
+  </nav>
+
+  <input id="photo-upload-input" type="file" accept="image/*" hidden />
+  <input id="audio-upload-input" type="file" accept="audio/*" hidden />
+  <audio id="bg-music" preload="auto">
+    <source src="assets/music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <main class="slides-wrapper">
+    <!-- SLIDE 1: Hero Full-Bleed -->
+    <section id="slide-1" class="slide slide-hero photo-slot" data-slot="hero-bg">
+      <video class="hero-bg-video" autoplay muted loop playsinline>
+        <source src="assets/hero-bg.mp4" type="video/mp4" />
+      </video>
+      <img class="slot-bg-img" alt="Foto Nana Hero" hidden />
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <button class="slot-upload-btn corner-tr" type="button" title="Ganti foto background">📷 Ganti Foto</button>
+
+      <div class="hero-inner">
+        <div class="hero-left reveal">
+          <h1 class="hero-headline">
+            <span>HAPPY</span>
+            <span>BIRTHDAY!</span>
+          </h1>
+        </div>
+        <div class="hero-right reveal">
+          <span class="hero-age">21 th</span>
+        </div>
+        <div class="hero-date reveal">
+          December 2, 2026 · Nana Adelia Saputri
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Tilted Polaroid Wall ("3 things you get when you turn 21") -->
+    <section id="slide-2" class="slide slide-wall">
+      <div class="wall-grid" aria-hidden="false">
+        <!-- Baris Atas: bergerak ke kanan -->
+        <div class="wall-row to-right">
+          <div class="wall-track">
+            <div class="wall-card photo-slot" data-slot="wall-1"><div class="wall-photo-box"><img class="slot-bg-img" src="assets/wall/wall-1.jpg" alt="Foto Nana 1" /></div><button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button></div>
+            <div class="wall-card photo-slot" data-slot="wall-2"><div class="wall-photo-box"><img class="slot-bg-img" src="assets/wall/wall-2.jpg" alt="Foto Nana 2" /></div><button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button></div>
+            <div class="wall-card photo-slot" data-slot="wall-3"><div class="wall-photo-box"><img class="slot-bg-img" src="assets/wall/wall-3.jpg" alt="Foto Nana 3" /></div><button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button></div>
+            <div class="wall-card photo-slot" data-slot="wall-4"><div class="wall-photo-box"><img class="slot-bg-img" src="assets/wall/wall-4.jpg" alt="Foto Nana 4" /></div><button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button></div>
+          </div>
+        </div>
+        <!-- Baris Tengah: bergerak ke kiri -->
+        <div class="wall-row to-left">
+          <div class="wall-track">
+            <div class="wall-card photo-slot" data-slot="wall-5"><div class="wall-photo-box"><img class="slot-bg-img" src="assets/wall/wall-5.jpg" alt="Foto Nana 5" /></div><button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button></div>
+            <div class="wall-card photo-slot" data-slot="wall-6"><div class="wall-photo-box"><img class="slot-bg-img" src="assets/wall/wall-6.jpg" alt="Foto Nana 6" /></div><button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button></div>
+            <div class="wall-card photo-slot" data-slot="wall-7"><div class="wall-photo-box"><img class="slot-bg-img" src="assets/wall/wall-7.jpg" alt="Foto Nana 7" /></div><button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button></div>
+            <div class="wall-card photo-slot" data-slot="wall-8"><div class="wall-photo-box"><img class="slot-bg-img" src="assets/wall/wall-8.jpg" alt="Foto Nana 8" /></div><button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button></div>
+          </div>
+        </div>
+        <!-- Baris Bawah: bergerak ke kanan -->
+        <div class="wall-row to-right">
+          <div class="wall-track">
+            <div class="wall-card photo-slot" data-slot="wall-3"><div class="wall-photo-box"><img class="slot-bg-img" src="assets/wall/wall-3.jpg" alt="Foto Nana 3" /></div><button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button></div>
+            <div class="wall-card photo-slot" data-slot="wall-6"><div class="wall-photo-box"><img class="slot-bg-img" src="assets/wall/wall-6.jpg" alt="Foto Nana 6" /></div><button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button></div>
+            <div class="wall-card photo-slot" data-slot="wall-1"><div class="wall-photo-box"><img class="slot-bg-img" src="assets/wall/wall-1.jpg" alt="Foto Nana 1" /></div><button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button></div>
+            <div class="wall-card photo-slot" data-slot="wall-8"><div class="wall-photo-box"><img class="slot-bg-img" src="assets/wall/wall-8.jpg" alt="Foto Nana 8" /></div><button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="wall-overlay" aria-hidden="true"></div>
+
+      <div class="wall-title-wrap reveal">
+        <span class="wall-big-num">3</span>
+        <div class="wall-text-block">
+          <p class="wall-phrase">
+            things you get when<br />
+            you turn
+          </p>
+          <span class="wall-age-num">21</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: "3" Bright Sky Chapter -->
+    <section id="slide-3" class="slide slide-sky">
+      <div class="sky-sun" aria-hidden="true"></div>
+      <div class="sky-badge-top">CHAPTER 21 · NANA</div>
+
+      <div class="sky-container">
+        <div class="sky-left">
+          <div class="sky-heading reveal">
+            <span class="sky-big-3">3</span>
+            <h2 class="sky-title">
+              <span class="sky-white">Langkah</span>
+              <span class="sky-crimson">Menuju Mimpi</span>
+            </h2>
+          </div>
+
+          <div class="paper-card reveal">
+            <h3>SELAMAAT YAAW NANA ADELIA SAPUTRI ATAS USIA KE-21 NYA!!</h3>
+            <p>
+              Aku ikut bahagia melihat kamu terus melangkah maju sampai di titik ini.
+              Di usia 21 tahun ini, semoga setiap rencana, impian, dan hal baik yang
+              sedang kamu perjuangkan satu per satu menemukan jalannya. Tetap percaya
+              sama diri kamu sendiri ya, kamu selalu punya cara keren untuk bersinar.
+              ENJOY YOUR 21ST CHAPTER, YOU CAN DO IT!!
+            </p>
+          </div>
+        </div>
+
+        <div class="sky-right reveal">
+          <div class="cutout-frame photo-slot" data-slot="sky-portrait">
+            <img class="slot-bg-img" src="assets/sections/sec3-1.jpg" alt="Foto Nana" />
+            <button class="slot-upload-btn" type="button" title="Ganti foto">📷</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: "Rank 2 Through Consistency!!" Locker Blue Vibe -->
+    <section id="slide-4" class="slide slide-locker">
+      <div class="locker-bg-lines" aria-hidden="true">
+        <div class="locker-panel"></div>
+        <div class="locker-panel"></div>
+        <div class="locker-panel"></div>
+      </div>
+
+      <div class="locker-container">
+        <div class="locker-left">
+          <div class="locker-heading reveal">
+            <span class="rank-word">Rank</span>
+            <span class="rank-big-2">2</span>
+            <div class="consistency-wrap">
+              <span class="sparkle-star" aria-hidden="true">✦</span>
+              <span class="consistency-box">Through Consistency!!</span>
+            </div>
+          </div>
+
+          <div class="paper-card reveal">
+            <h3>JUJUR INI KEERRREEENNNN</h3>
+            <p>
+              SELAAAMAAT YAAW CANTIKKK. KAMUU KERENN BANGETT AKU G KAGET SIHHH soalnya kamu selalu konsisten
+              dan tekun di setiap hal yang kamu jalanin. HEBAATT banget bisa bertahan,
+              belajar, dan terus bertumbuh sampai umur 21 ini dengan hati yang tetap
+              hangat dan tulus buat orang-orang di sekitar kamu.
+            </p>
+          </div>
+        </div>
+
+        <div class="locker-right reveal">
+          <div class="polaroid-cluster">
+            <div class="cluster-polaroid p-main photo-slot" data-slot="locker-1">
+              <div class="cluster-inner">
+                <img class="slot-bg-img" src="assets/sections/sec4-1.jpg" alt="Bronze Medal NBPC 9" />
+              </div>
+              <button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button>
+            </div>
+            <div class="cluster-polaroid p-mid photo-slot" data-slot="locker-2">
+              <div class="cluster-inner">
+                <img class="slot-bg-img" src="assets/sections/sec4-2.jpg" alt="Juara 1 Vivace Innovazione IX" />
+              </div>
+              <button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button>
+            </div>
+            <div class="cluster-polaroid p-small photo-slot" data-slot="locker-3">
+              <div class="cluster-inner">
+                <img class="slot-bg-img" src="assets/sections/sec4-3.jpg" alt="NEIRA 3 Yogyakarta" />
+              </div>
+              <button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: "The first 1 on my mind" Clean White Collage -->
+    <section id="slide-5" class="slide slide-white-collage">
+      <div class="collage-container">
+        <div class="collage-left reveal">
+          <h2 class="first-heading">
+            <span>The first</span>
+            <span class="big-1">1</span>
+            <span>on my mind</span>
+          </h2>
+
+          <div class="letter-body">
+            <p class="bold-lead">HAHHAHAHAH YESS ALWAYSS UU!!</p>
+            <p>
+              YAP kamu selalu jadi salah satu orang paling spesial yang ada di pikiran!
+              MAKASIH YAAA UDH ADA DAN SELALU JADI ENERGI POSITIF BUAT SEKITAR, UDAA BANYAKKK SABARR BANGETT KE AKU XIXIXIXI.
+              Rasanya beruntung banget pokoknyaa orangnya baik,
+              sabar, tulus, dan selalu bikin suasana jadi lebih hidup.
+            </p>
+            <p>
+              Semoga di umur 21 tahun yang baru ini kamu makin bahagia yaa, makin sehat,
+              makin lancar segala urusan kuliah, karier, maupun hal-hal yang lagi kamu
+              tunggu-tunggu kabarnya.
+            </p>
+            <p>
+              DAAN SEMANGAT TERUS NANA!! U CAN DO IT!! KAMU BISAA menghadapi semua hal
+              baru di depan sana. Jangan pernah takut mulai dari nol, karena setiap
+              langkah kecil hari ini bakal jadi cerita besar nanti!!
+            </p>
+          </div>
+        </div>
+
+        <div class="collage-right reveal">
+          <div class="asymmetric-collage">
+            <div class="col-photo cp-1 photo-slot" data-slot="col-1">
+              <img class="slot-bg-img" src="assets/sections/sec5-1.jpg" alt="But you were" />
+              <button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button>
+            </div>
+            <div class="col-photo cp-2 photo-slot" data-slot="col-2">
+              <img class="slot-bg-img" src="assets/sections/sec5-2.jpg" alt="just a kid" />
+              <button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button>
+            </div>
+            <div class="col-photo cp-3 photo-slot" data-slot="col-3">
+              <img class="slot-bg-img" src="assets/sections/sec5-3.jpg" alt="Kolase 3" />
+              <button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button>
+            </div>
+            <div class="col-photo cp-4 photo-slot" data-slot="col-4">
+              <img class="slot-bg-img" src="assets/sections/sec5-4.jpg" alt="Kolase 4" />
+              <button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button>
+            </div>
+            <div class="col-popgrid photo-slot" data-slot="col-5">
+              <img class="slot-bg-img" src="assets/sections/sec5-5.jpg" alt="Kolase 5" />
+              <button class="slot-upload-btn mini" type="button" title="Ganti foto">📷</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Split Screen "to love / 21 th / nana adelia saputri" -->
+    <section id="slide-6" class="slide slide-split">
+      <div class="split-left photo-slot" data-slot="split-bg">
+        <img class="slot-bg-img" src="assets/sections/sec6-1.jpg" alt="Foto Nana 21" />
+        <div class="split-bokeh" aria-hidden="true"></div>
+        <button class="slot-upload-btn corner-tl" type="button" title="Ganti foto">📷 Ganti Foto</button>
+        <div class="split-overlay-text reveal">
+          <span class="split-age">21<em>th</em></span>
+          <span class="split-name">nana adelia saputri</span>
+        </div>
+      </div>
+
+      <div class="split-right">
+        <div class="split-letter reveal">
+          <h2 class="to-love-title">Untuk sii cantikk</h2>
+          <p>
+            happy 21 th nanaaaaa. semoga di umur kamu yang genap 21 tahun pada
+            2 Desember 2026 ini kamu semakin dewasa, semakin tabah, semakin cantik,
+            pintar, selalu bahagia dan jangan bandell kaloo dibilangin heheheh.
+          </p>
+          <p>
+            Aku harap di umur kamu yang bertambah ini kamu selalu dikelilingi oleh
+            orang-orang yang tulus menyayangi kamu, langkahmu dimudahkan, dan hati
+            kamu selalu dipenuhi rasa tenang serta syukur.
+          </p>
+          <p>
+            Selamat ulang tahun Nana Adelia Saputri! Semoga semua doa baik yang kamu
+            panjatkan hari ini dijawab dengan cara yang paling indah. Selamat makin
+            dewasa!!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Closing Full-Bleed -->
+    <section id="slide-7" class="slide slide-closing photo-slot" data-slot="closing-bg">
+      <img class="slot-bg-img" src="assets/sections/sec7-1.jpg" alt="Foto Penutup Nana" />
+      <div class="closing-vignette" aria-hidden="true"></div>
+      <button class="slot-upload-btn corner-tr" type="button" title="Ganti foto background">📷 Ganti Foto</button>
+
+      <div class="closing-inner reveal">
+        <h2 class="closing-title">Happy Birthday!!</h2>
+        <p class="closing-name">nana adelia saputri</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<!--  -->
