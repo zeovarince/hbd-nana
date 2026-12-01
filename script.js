@@ -1,6 +1,4 @@
 (() => {
-  const STORAGE_KEY = 'hbd_nana_21_slots_v1';
-
   // --- 1. Confetti Engine ---
   const canvas = document.getElementById('confetti-canvas');
   const ctx = canvas.getContext('2d');
@@ -160,112 +158,117 @@
     }
   });
 
-  // --- 3. Photo Slot Upload (localStorage) ---
-  const fileInput = document.getElementById('photo-upload-input');
-  let activeSlotName = null;
+  // --- 3. GSAP Scroll Reveal ---
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGSAP = Boolean(window.gsap);
+  const hasScrollTrigger = hasGSAP && Boolean(window.ScrollTrigger);
+  if (hasScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
-  const DEFAULT_SLOT_IMAGES = {
-    'sky-portrait': 'assets/sections/sec3-1.jpg',
-    'locker-1': 'assets/sections/sec4-1.jpg',
-    'locker-2': 'assets/sections/sec4-2.jpg',
-    'locker-3': 'assets/sections/sec4-3.jpg',
-    'col-1': 'assets/sections/sec5-1.jpg',
-    'col-2': 'assets/sections/sec5-2.jpg',
-    'col-3': 'assets/sections/sec5-3.jpg',
-    'col-4': 'assets/sections/sec5-4.jpg',
-    'col-5': 'assets/sections/sec5-5.jpg',
-    'split-bg': 'assets/sections/sec6-1.jpg',
-    'closing-bg': 'assets/sections/sec7-1.jpg',
-  };
+  const revealEls = document.querySelectorAll('.reveal');
 
-  function applyPhotoToSlot(slotEl, dataUrl) {
-    const img = slotEl.querySelector(
-      ':scope > .slot-bg-img, :scope > .cluster-inner > .slot-bg-img, :scope > .wall-photo-box > .slot-bg-img'
-    );
-    if (!img) return;
-    const slotName = slotEl.dataset.slot;
-    if (dataUrl) {
-      img.src = dataUrl;
-      img.hidden = false;
-    } else if (slotName?.startsWith('wall-')) {
-      img.src = `assets/wall/${slotName}.jpg`;
-      img.hidden = false;
-    } else if (slotName && DEFAULT_SLOT_IMAGES[slotName]) {
-      img.src = DEFAULT_SLOT_IMAGES[slotName];
-      img.hidden = false;
-    } else {
-      img.src = '';
-      img.hidden = true;
-    }
-  }
-
-  function loadSavedPhotos() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      document.querySelectorAll('.photo-slot').forEach((slotEl) => {
-        const name = slotEl.dataset.slot;
-        if (name && saved[name]) {
-          applyPhotoToSlot(slotEl, saved[name]);
+  if (reduceMotion) {
+    revealEls.forEach((el) => el.classList.add('visible'));
+  } else if (hasScrollTrigger) {
+    revealEls.forEach((el) => {
+      gsap.fromTo(
+        el,
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
         }
-      });
-    } catch {
-      // Ignore storage errors
-    }
-  }
-
-  document.querySelectorAll('.slot-upload-btn').forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const slotEl = btn.closest('.photo-slot');
-      activeSlotName = slotEl?.dataset.slot ?? null;
-      fileInput?.click();
+      );
     });
-  });
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  }
 
-  fileInput?.addEventListener('change', () => {
-    const file = fileInput.files?.[0];
-    if (!file || !activeSlotName) return;
+  // --- 4. GSAP Floating Flowers in Every Section ---
+  const FLOWER_COLORS = ['#f9a8d4', '#fbcfe8', '#fecdd3', '#fde68a', '#e9d5ff', '#fda4af'];
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      const dataUrl = String(reader.result);
-      document
-        .querySelectorAll(`.photo-slot[data-slot="${activeSlotName}"]`)
-        .forEach((slotEl) => applyPhotoToSlot(slotEl, dataUrl));
+  function flowerMarkup(color) {
+    return `<svg viewBox="0 0 40 40" aria-hidden="true">
+      <g fill="${color}">
+        <ellipse cx="20" cy="10" rx="6.2" ry="9.4" />
+        <ellipse cx="20" cy="10" rx="6.2" ry="9.4" transform="rotate(72 20 20)" />
+        <ellipse cx="20" cy="10" rx="6.2" ry="9.4" transform="rotate(144 20 20)" />
+        <ellipse cx="20" cy="10" rx="6.2" ry="9.4" transform="rotate(216 20 20)" />
+        <ellipse cx="20" cy="10" rx="6.2" ry="9.4" transform="rotate(288 20 20)" />
+      </g>
+      <circle cx="20" cy="20" r="3.6" fill="#fef3c7" />
+    </svg>`;
+  }
 
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-        saved[activeSlotName] = dataUrl;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-      } catch {
-        // Ignore quota errors
+  function animatePetal(petal, section) {
+    const fallDistance = (section.offsetHeight || window.innerHeight) + 120;
+    const duration = gsap.utils.random(12, 24);
+
+    const fallTween = gsap.fromTo(
+      petal,
+      {
+        y: -80,
+        scale: gsap.utils.random(0.65, 1.25),
+        opacity: 0,
+        rotation: gsap.utils.random(-40, 40),
+      },
+      {
+        y: fallDistance,
+        opacity: 0.85,
+        rotation: () => gsap.utils.random(140, 420),
+        duration,
+        ease: 'none',
+        repeat: -1,
       }
-      fileInput.value = '';
-    };
-    reader.readAsDataURL(file);
-  });
+    );
 
-  document.getElementById('reset-photos-btn')?.addEventListener('click', () => {
-    localStorage.removeItem(STORAGE_KEY);
-    document.querySelectorAll('.photo-slot').forEach((slotEl) => applyPhotoToSlot(slotEl, ''));
-  });
+    // Mulai dari posisi acak supaya bunga langsung bertebaran
+    fallTween.progress(Math.random());
 
-  loadSavedPhotos();
+    gsap.to(petal, {
+      xPercent: gsap.utils.random(-140, 140),
+      duration: gsap.utils.random(2.5, 5),
+      ease: 'sine.inOut',
+      yoyo: true,
+      repeat: -1,
+    });
+  }
 
-  // --- 4. Scroll Reveal ---
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
+  function createPetalField(section) {
+    const field = document.createElement('div');
+    field.className = 'petal-field';
+    field.setAttribute('aria-hidden', 'true');
+    section.prepend(field);
 
-  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    const total = window.innerWidth < 760 ? 8 : 12 + Math.round(Math.random() * 4);
+
+    for (let i = 0; i < total; i++) {
+      const petal = document.createElement('span');
+      petal.className = 'petal';
+      petal.style.left = `${gsap.utils.random(0, 100)}%`;
+      petal.style.setProperty('--size', `${gsap.utils.random(14, 34)}px`);
+      petal.innerHTML = flowerMarkup(FLOWER_COLORS[Math.floor(Math.random() * FLOWER_COLORS.length)]);
+      field.appendChild(petal);
+      animatePetal(petal, section);
+    }
+  }
+
+  if (hasGSAP && !reduceMotion) {
+    document.querySelectorAll('.slide').forEach(createPetalField);
+  }
 
   window.addEventListener('load', () => {
     setTimeout(() => launchConfetti(70), 400);
