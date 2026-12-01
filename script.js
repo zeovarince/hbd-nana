@@ -170,17 +170,26 @@
     revealEls.forEach((el) => el.classList.add('visible'));
   } else if (hasScrollTrigger) {
     revealEls.forEach((el) => {
-      gsap.fromTo(
-        el,
-        { opacity: 0, y: 30 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.9,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-        }
-      );
+      const alreadyInView = el.getBoundingClientRect().top < window.innerHeight * 0.95;
+      const animation = {
+        opacity: 1,
+        y: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+      };
+
+      if (alreadyInView) {
+        gsap.fromTo(el, { opacity: 0, y: 30 }, { ...animation, delay: 0.15 });
+      } else {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 30 },
+          {
+            ...animation,
+            scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+          }
+        );
+      }
     });
   } else {
     const observer = new IntersectionObserver(
@@ -253,13 +262,13 @@
     field.setAttribute('aria-hidden', 'true');
     section.prepend(field);
 
-    const total = window.innerWidth < 760 ? 8 : 12 + Math.round(Math.random() * 4);
+    const total = window.innerWidth < 760 ? 10 : 15 + Math.round(Math.random() * 4);
 
     for (let i = 0; i < total; i++) {
       const petal = document.createElement('span');
       petal.className = 'petal';
       petal.style.left = `${gsap.utils.random(0, 100)}%`;
-      petal.style.setProperty('--size', `${gsap.utils.random(14, 34)}px`);
+      petal.style.setProperty('--size', `${gsap.utils.random(16, 38)}px`);
       petal.innerHTML = flowerMarkup(FLOWER_COLORS[Math.floor(Math.random() * FLOWER_COLORS.length)]);
       field.appendChild(petal);
       animatePetal(petal, section);
